@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = { file = "LICENSE" }
 authors = [
-  { name = "Belal Ibrahim", email = "belal.ibrahim@proton.me" }
+  { name = "Brian Robert Belal", email = "brian.belal@proton.me" }
 ]
 dependencies = [
   "Django (>=5.2.6,>=5.1.12,>=4.2.24)",
@@ -46,5 +46,5 @@ packages = ["smartestate"]
 "smartestate" = ["**/*.html", "**/*.css", "**/*.js", "**/*.json", "**/*.txt", "**/*.po", "**/*.mo"]
 
 [project.urls]
-Homepage = "https://github.com/belal-i/smartestate"
-Repository = "https://github.com/belal-i/smartestate"
+Homepage = "https://github.com/brianbelal/smartestate"
+Repository = "https://github.com/brianbelal/smartestate"

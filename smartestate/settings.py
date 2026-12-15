@@ -19,8 +19,8 @@ env.read_env()
 
 VERSION = '0.3.3'
 COPYRIGHT_TEXT = """
-Powered by <a href="https://github.com/belal-i/smartestate">SmartEstate v{}</a>
-(C) Belal Ibrahim 2025
+Powered by <a href="https://github.com/brianbelal/smartestate">SmartEstate v{}</a>
+(C) Brian Robert Belal 2025 - 2026
 """.format(VERSION)
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.

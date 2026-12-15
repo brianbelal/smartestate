@@ -77,7 +77,7 @@ volumes:
 #### Alternative: Run locally from source via Docker Compose
 
 ```
-git clone https://github.com/belal-i/smartestate
+git clone https://github.com/brianbelal/smartestate
 cd smartestate
 docker compose up --detach --build
 ```
