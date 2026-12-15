@@ -17,7 +17,7 @@ from environs.exceptions import EnvValidationError
 
 env.read_env()
 
-VERSION = '0.3.3'
+VERSION = '0.3.4-alpha.1'
 COPYRIGHT_TEXT = """
 Powered by <a href="https://github.com/brianbelal/smartestate">SmartEstate v{}</a>
 (C) Brian Robert Belal 2025 - 2026
