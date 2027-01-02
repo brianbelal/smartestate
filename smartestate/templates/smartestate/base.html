@@ -173,52 +173,32 @@
 			integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
 			crossorigin="anonymous">
 		</script>
-		<script type="text/javascript" src="{% static 'js/cookiebar.js' %}"></script>
-		<style>
-			.cookie-bar {
-				position: fixed;
-				width: 100%;
-				bottom:0;
-				text-align:center;
-				background: #eee;
-			}
-		</style>
-
 		{% if request|cookie_consent_enabled %}
 			{% not_accepted_or_declined_cookie_groups request as cookie_groups %}
 			{% if cookie_groups %}
-				{% url "cookie_consent_cookie_group_list" as url_cookies %}
-				{% cookie_consent_accept_url cookie_groups as url_accept %}
-				{% cookie_consent_decline_url cookie_groups as url_decline %}
-				<script type="text/javascript">
-				var cookie_groups = [];
-				{% for cookie_group in cookie_groups %}
-					cookie_groups.push("{{ cookie_group.varname }}");
-				{% endfor %}
-				function ready(fn) {
-					if (document.readyState != 'loading') {
-						fn();
-					} else if (document.addEventListener) {
-						document.addEventListener('DOMContentLoaded', fn);
-					} else {
-						document.attachEvent('onreadystatechange', function() {
-							if (document.readyState != 'loading')
-								fn();
-							});
+				<style>
+					.cookie-bar {
+						position: fixed;
+						width: 100%;
+						bottom: 0;
+						text-align: center;
+						background: #eee;
 					}
-				}
+				</style>
+				<template id="cookie-consent__cookie-bar">
+					<div class="cookie-bar">
+						This site uses {{ cookie_groups|join:", " }} cookies for better performance and user experience.
+						Do you agree to use cookies?
+						<button type="button" class="btn btn-link cookie-consent__accept">Accept</button>
+						<button type="button" class="btn btn-link cookie-consent__decline">Decline</button>
+						<a href="{% url 'cookie_consent_cookie_group_list' %}">Cookies info</a>
+					</div>
+				</template>
+				{% all_cookie_groups "cookie-consent__cookie-groups" %}
+				<script type="module">
+					import { showCookieBar } from "{% static 'cookie_consent/cookiebar.module.js' %}";
 
-				ready(function() {
-					showCookieBar({
-						content: "{% filter escapejs %}{% with cookie_groups=cookie_groups|join:", " %}<div class="cookie-bar">This site uses {{ cookie_groups }} cookies for better performance and user experience. Do you agree to use cookies? <a href="{{ url_accept }}" class="cc-cookie-accept">Accept</a> <a href="{{ url_decline }}" class="cc-cookie-decline">Decline</a> <a href="{{ url_cookies }}">Cookies info</a></div>{% endwith %}{% endfilter %}",
-						cookie_groups: cookie_groups,
-						cookie_decline: "{% get_decline_cookie_groups_cookie_string request cookie_groups %}",
-						beforeDeclined: function() {
-							document.cookie =
-								"{% get_decline_cookie_groups_cookie_string request cookie_groups %}";
-						}
-					});
-				});
+					showCookieBar({ statusUrl: "{% url 'cookie_consent_status' %}" });
 				</script>
 			{% endif %}
 		{% endif %}

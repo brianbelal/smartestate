@@ -16,7 +16,7 @@ dependencies = [
   "Django (>=5.2.6,>=5.1.12,>=4.2.24)",
   "datetime",
   "Pillow",
-  "django-cookie-consent>=0.3.2",
+  "django-cookie-consent>=1.0",
   "djangorestframework",
   "django-widget-tweaks",
   "django-modeltranslation",
